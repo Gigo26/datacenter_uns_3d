@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro de Datos UNS — Maqueta Digital 3D (P-01 / P-02 / P-03)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="theme-light">
+  <div id="canvas-container"></div>
+
+  <div id="hud-left-stack">
+    <div id="header-panel" class="hud-panel">
+      <div class="header-top">
+        <div>
+          <h1>CENTRO DE DATOS UNS — DIGITAL TWIN 3D</h1>
+          <p class="subtitle">Escala 1:1 · Opción B (15.00 × 12.00 m = 180 m²) + Patio · Rated-2 / 2N / N+1</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-theme" class="icon-btn" title="Alternar Modo Claro / Nocturno">🌙 Modo SOC</button>
+          <button id="btn-collapse" class="icon-btn" title="Contraer/Expandir controles">▾</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="controls-panel" class="hud-panel">
+      <div class="section-title">Vistas de Cámara</div>
+      <div class="btn-grid">
+        <button class="cam-btn active" data-cam="general">Vista General</button>
+        <button class="cam-btn" data-cam="top">Planta (P-01)</button>
+        <button class="cam-btn" data-cam="whitespace">Sala Blanca</button>
+        <button class="cam-btn" data-cam="electrical">Cuarto Eléctrico</button>
+        <button class="cam-btn" data-cam="noc">NOC / SOC</button>
+        <button class="cam-btn" data-cam="exterior">Patio Exterior</button>
+      </div>
+
+      <div class="section-title">Presentación y Exportación</div>
+      <div class="btn-grid">
+        <button id="btn-tour" class="cam-btn">▶ Recorrido Guiado</button>
+        <button id="btn-snap" class="cam-btn">📷 Captura PNG</button>
+      </div>
+
+      <div class="section-title">Muros Cortafuego RF-120</div>
+      <div class="seg-group" id="wall-mode-group">
+        <button class="seg-btn active" data-wall="cut">Corte 1.2 m</button>
+        <button class="seg-btn" data-wall="full">Completos</button>
+        <button class="seg-btn" data-wall="hidden">Ocultos</button>
+      </div>
+
+      <div class="section-title">Capas del Centro de Datos</div>
+      <label class="toggle-row"><input type="checkbox" id="lyr-racks" checked /> Racks y Equipos TI (A1–B5)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-cooling" checked /> Climatización InRow DX (3× 5 TR)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-cac" checked /> Confinamiento Pasillo Frío (CAC)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-airflow" checked /> Flujo Térmico Animado (Frío / Caliente)</label>
+      <button id="btn-cac-doors" class="cam-btn" style="width:100%; margin: 5px 0 6px;">↔ Abrir Puertas CAC</button>
+      <label class="toggle-row"><input type="checkbox" id="lyr-power" checked /> Energía 2N (Busway + PDUs A/B)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-systems" checked /> Sistemas Aux. (UPS, Grupo, NFPA, NOC)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-cabling" checked /> Bandejas y Cableado Cat6A/OM4</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-labels" checked /> Etiquetas de Ambientes (7 + Patio)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-dims" checked /> Cotas Perimetrales (15 × 12 m)</label>
+      <label class="toggle-row"><input type="checkbox" id="lyr-security" checked /> Cerco, Puertas y Cámaras CCTV</label>
+    </div>
+  </div>
+
+  <div id="inspector-panel" class="hud-panel">
+    <button id="close-insp" title="Cerrar">✕</button>
+    <div id="insp-badge" class="insp-badge">NIVEL 3</div>
+    <h2 id="insp-title">Componente</h2>
+    <div id="inspector-body"></div>
+  </div>
+
+  <div id="tour-banner" class="hud-panel">
+    <div id="tour-step-title">Recorrido Guiado</div>
+    <div id="tour-step-desc">Iniciando presentación...</div>
+  </div>
+
+  <div id="legend-panel" class="hud-panel">
+    <div class="section-title" style="margin-top:0">Leyenda Técnica (P-01 / P-02 / P-03 / P-12)</div>
+    <div class="leg-item"><span class="swatch" style="background:#1e293b"></span> Racks 42U A1–B5 (10 gabinetes · 12,660 W)</div>
+    <div class="leg-item"><span class="swatch" style="background:#06b6d4"></span> InRow DX N+1 / Pasillo Frío CAC (22 °C)</div>
+    <div class="leg-item"><span class="swatch" style="background:#ef4444"></span> Retorno Aire Caliente (Pasillos Traseros)</div>
+    <div class="leg-item"><span class="swatch" style="background:#2563eb"></span> Energía 2N Rama A (Azul) / Rama B (Roja)</div>
+    <div class="leg-item"><span class="swatch" style="background:#eab308"></span> Bandejas Portacables + Fibra OM4 / Cat6A</div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
